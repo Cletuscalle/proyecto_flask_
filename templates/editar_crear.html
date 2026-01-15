@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">{{ titulo }}</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    
+                    {% if "Dispositivo" in titulo %}
+                        <div class="mb-3">
+                            <label class="form-label">Tipo de Equipo</label>
+                            {{ formulario.tipo(class="form-control", placeholder="Ej: Portátil, Móvil...") }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Marca</label>
+                            {{ formulario.marca(class="form-control", placeholder="Ej: Lenovo, Dell...") }}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Asignar a Empleado</label>
+                            {{ formulario.empleado_id(class="form-select") }}
+                        </div>
+
+                    {% else %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nombre Completo</label>
+                                {{ formulario.nombre(class="form-control", placeholder="En minúsculas y sin tildes") }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Correo Electrónico</label>
+                                {{ formulario.email(class="form-control", placeholder="juan@admin.com") }}
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Departamento</label>
+                            {{ formulario.dept_id(class="form-select") }}
+                        </div>
+
+                        {% if "Nuevo" in titulo and formulario.tipo_disp %}
+                        <div class="p-3 mb-3 bg-light border rounded">
+                            <h5>Asignar primer equipo (Opcional)</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    {{ formulario.tipo_disp(class="form-control", placeholder="Tipo") }}
+                                </div>
+                                <div class="col-md-6">
+                                    {{ formulario.marca_disp(class="form-control", placeholder="Marca") }}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% endif %}
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <a href="/" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-success">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

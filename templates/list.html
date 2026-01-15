@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Empleados{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>LISTA DE EMPLEADOS</h2>
+    <a href="{{ url_for('anadir') }}" class="btn btn-success">Nuevo Empleado</a>
+</div>
+
+<form class="d-flex mb-4" action="/" method="GET">
+    <input class="form-control me-2" type="search" name="search" placeholder="Buscar empleado por nombre...">
+    <button class="btn btn-primary" type="submit">Buscar</button>
+</form>
+
+<table class="table table-hover table-bordered shadow-sm">
+  <thead class="table-light">
+    <tr>
+      <th>Nombre</th>
+      <th>Email</th>
+      <th>Departamento</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for emp in tasks %}
+    <tr>
+      <td>{{ emp.nombre }}</td>
+      <td>{{ emp.email }}</td>
+      <td>{{ emp.departamento.nombre }}</td>
+      <td>
+        <a href="{{ url_for('detalles', id=emp.id) }}" class="btn btn-info btn-sm">Detalle</a>
+        <a href="{{ url_for('editar', id=emp.id) }}" class="btn btn-warning btn-sm">Editar</a>
+        <a href="{{ url_for('eliminar_ruta', id=emp.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('¿Borrar empleado?')">Eliminar</a>
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="4" class="text-center">No se encontraron empleados.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

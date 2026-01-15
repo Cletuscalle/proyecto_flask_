@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h3>{% if registro %}Crear Cuenta{% else %}Iniciar Sesión{% endif %}</h3>
+            </div>
+            <div class="card-body">
+                {% with messages = get_flashed_messages() %}
+                  {% if messages %}
+                    {% for message in messages %}
+                      <div class="alert alert-warning p-2 text-center">{{ message }}</div>
+                    {% endfor %}
+                  {% endif %}
+                {% endwith %}
+
+                <form method="POST" action="{% if registro %}{{ url_for('register') }}{% else %}{{ url_for('login') }}{% endif %}">
+                    <div class="mb-3">
+                        <label class="form-label">Nombre de Usuario</label>
+                        <input type="text" name="username" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Contraseña</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">
+                        {% if registro %}Registrar Usuario{% else %}Entrar{% endif %}
+                    </button>
+                </form>
+            </div>
+            <div class="card-footer text-center">
+                {% if registro %}
+                    <small>¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Inicia sesión aquí</a></small>
+                {% else %}
+                    <small>¿No tienes cuenta? <a href="{{ url_for('register') }}">Regístrate aquí</a></small>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
